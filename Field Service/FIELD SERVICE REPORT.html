@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Service Report - PT. ASA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Signature Pad -->
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.5/dist/signature_pad.umd.min.js"></script>
+</head>
+
+<body class="bg-gradient-to-b from-slate-50 to-slate-100 pb-24 md:pb-8">
+
+    <!-- Header Navbar -->
+    <div class="bg-black text-white px-4 py-5 md:py-6 shadow-lg">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <div>
+                <h1 class="text-lg md:text-xl font-bold tracking-wide">Field Service Report</h1>
+                <p class="text-gray-300 text-xs md:text-sm">PT. Artha Solusi Aditama</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-4xl mx-auto px-4 py-5 space-y-4">
+
+        <!-- Top Order Info Block -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 mb-1.5">Acceptance Order Code</label>
+                <input type="text" id="acceptanceCode"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-2 text-base outline-none focus:border-blue-500" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 mb-1.5">Customer Order No. (PO / SPK)</label>
+                <input type="text" id="customOrderNo"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-2 text-base outline-none focus:border-blue-500" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 mb-1.5">Remarks</label>
+                <input type="text" id="remarks"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-2 text-base outline-none focus:border-blue-500" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 mb-1.5">Field Service Report No.</label>
+                <input type="text" id="reportNo"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-2 text-base outline-none focus:border-blue-500" />
+            </div>
+        </div>
+
+        <!-- Customer Data Block -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
+            <h2 class="font-bold text-gray-800 mb-4 border-b pb-2">Customer Data</h2>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-medium text-gray-500 mb-1">Name</label>
+                    <input id="customerName" type="text"
+                        class="w-full border border-gray-300 rounded-lg px-4 py-2 text-base outline-none focus:border-blue-500" />
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-500 mb-1">Street</label>
+                    <input id="customerStreet" type="text"
+                        class="w-full border border-gray-300 rounded-lg px-4 py-2 text-base outline-none focus:border-blue-500" />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-500 mb-1">City</label>
+                        <input id="customerCity" type="text"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-2 text-base outline-none focus:border-blue-500" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-500 mb-1">Phone</label>
+                        <input id="customerPhone" type="text"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-2 text-base outline-none focus:border-blue-500" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-500 mb-1">Fax</label>
+                        <input id="customerFax" type="text"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-2 text-base outline-none focus:border-blue-500" />
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-500 mb-1">Contact Person</label>
+                    <input id="contactPerson" type="text"
+                        class="w-full border border-gray-300 rounded-lg px-4 py-2 text-base outline-none focus:border-blue-500" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Service Details Block -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
+            <h2 class="font-bold text-gray-800 mb-4 border-b pb-2">Service Details</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label class="block text-xs font-medium text-gray-500 mb-1">Model</label>
+                    <input id="model" type="text"
+                        class="w-full border border-gray-300 rounded-lg px-4 py-2 text-base outline-none focus:border-blue-500" />
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-500 mb-1">S/N</label>
+                    <input id="serialNo" type="text"
+                        class="w-full border border-gray-300 rounded-lg px-4 py-2 text-base outline-none focus:border-blue-500" />
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-medium text-gray-500 mb-1">Details / Remarks</label>
+                <textarea id="serviceDetailsText" rows="10" placeholder="Ketik rincian pekerjaan di sini..."
+                    class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-black text-base focus:ring-2 focus:border-blue-600 focus:ring-blue-200 outline-none hover:border-gray-400"></textarea>
+            </div>
+        </div>
+
+        <!-- Status & Attachment -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Left side: Status & Attachments -->
+            <div>
+                <div class="flex gap-4 mb-4 font-bold text-sm">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="workCompleted"
+                            class="w-5 h-5 text-blue-600 bg-gray-100 border-gray-300 rounded">
+                        <span>WORK COMPLETED</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="workIncomplete"
+                            class="w-5 h-5 text-blue-600 bg-gray-100 border-gray-300 rounded">
+                        <span>WORK INCOMPLETE</span>
+                    </label>
+                </div>
+                <div class="space-y-2 mt-6">
+                    <h3 class="text-xs font-bold text-gray-600">ATTACHMENT:</h3>
+
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" id="attLogSheetBox"
+                            class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded">
+                        <span class="text-sm font-semibold w-36">LOG SHEET</span>
+                        <input type="text" id="attLogSheet"
+                            class="flex-1 border-b border-gray-400 outline-none px-1 text-sm bg-transparent" />
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" id="attProgressBox"
+                            class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded">
+                        <span class="text-sm font-semibold w-36">PROGRESS REPORT</span>
+                        <input type="text" id="attProgress"
+                            class="flex-1 border-b border-gray-400 outline-none px-1 text-sm bg-transparent" />
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" id="attCheckBox"
+                            class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded">
+                        <span class="text-sm font-semibold w-36">CHECK LIST</span>
+                        <input type="text" id="attCheck"
+                            class="flex-1 border-b border-gray-400 outline-none px-1 text-sm bg-transparent" />
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" id="attOtherBox"
+                            class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded">
+                        <span class="text-sm font-semibold w-36">OTHER</span>
+                        <input type="text" id="attOther"
+                            class="flex-1 border-b border-gray-400 outline-none px-1 text-sm bg-transparent" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right side: Technician Timesheet -->
+            <div class="overflow-x-auto text-sm border border-black h-fit">
+                <table class="w-full text-center border-collapse">
+                    <thead>
+                        <tr class="border-b border-black text-xs font-semibold">
+                            <th class="border-r border-black p-1 w-1/5">Date</th>
+                            <th class="border-r border-black p-1 w-2/5">Service Technician</th>
+                            <th class="border-r border-black p-1 w-1/5">Regular<br>time</th>
+                            <th class="border-r border-black p-1 w-1/5">Overtime</th>
+                            <th class="p-1 w-1/5">Travel<br>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="techTableBody">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Signature -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
+            <h2 class="font-bold text-gray-800 mb-4 border-b pb-2">Tanda Tangan</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2 text-center">CUSTOMER SIGNATURE</label>
+                    <div class="border-2 border-dashed border-gray-300 rounded-xl bg-gray-50 overflow-hidden relative"
+                        style="height: 160px;">
+                        <canvas id="sigPad1" class="absolute inset-0 w-full h-full bg-white"></canvas>
+                    </div>
+                    <button type="button"
+                        class="mt-2 text-sm font-medium w-full py-2.5 bg-red-50 text-red-600 rounded-lg border border-red-200 hover:bg-red-100 transition-colors"
+                        onclick="clearSignature(1)">
+                        Hapus Tanda Tangan
+                    </button>
+                    <input type="text" id="customerSignatureName" placeholder="Nama / Gelar"
+                        class="mt-2 text-center w-full border border-gray-300 rounded-lg px-4 py-2 text-base outline-none focus:border-blue-500" />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2 text-center">PT ARTHA SOLUSI ADITAMA
+                        SIGNATURE</label>
+                    <div class="border-2 border-dashed border-gray-300 rounded-xl bg-gray-50 overflow-hidden relative"
+                        style="height: 160px;">
+                        <canvas id="sigPad2" class="absolute inset-0 w-full h-full bg-white"></canvas>
+                    </div>
+                    <button type="button"
+                        class="mt-2 text-sm font-medium w-full py-2.5 bg-red-50 text-red-600 rounded-lg border border-red-200 hover:bg-red-100 transition-colors"
+                        onclick="clearSignature(2)">
+                        Hapus Tanda Tangan
+                    </button>
+                    <input type="text" id="asaSignatureName" placeholder="Nama / Gelar"
+                        class="mt-2 text-center w-full border border-gray-300 rounded-lg px-4 py-2 text-base outline-none focus:border-blue-500" />
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Actions Footer -->
+    <div
+        class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-3 md:p-4 shadow-[0_-4px_12px_rgba(0,0,0,0.1)] z-20 md:static md:shadow-none md:border-0 md:bg-transparent">
+        <div class="max-w-4xl mx-auto flex gap-2 md:gap-3 md:justify-end">
+            <button onclick="bukaModalReset()" class="w-full md:w-auto md:mr-auto bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-xl shadow-sm text-sm transition-colors">
+                + Form Baru (Reset)
+            </button>
+            <button onclick="previewPDF()"
+                class="flex-1 md:flex-none bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-semibold py-3 px-5 rounded-xl transition-all text-sm shadow-sm">
+                Preview
+            </button>
+            <button id="btnDraft" onclick="saveDraft()"
+                class="flex-1 md:flex-none bg-indigo-500 hover:bg-indigo-600 active:scale-[0.98] text-white font-semibold py-3 px-5 rounded-xl transition-all text-sm shadow-sm">
+                Save as Draft
+            </button>
+            <button onclick="savePDF()"
+                class="flex-1 md:flex-none bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-white font-semibold py-3 px-5 rounded-xl transition-all text-sm shadow-sm">
+                Save PDF
+            </button>
+        </div>
+    </div>
+
+    <div id="modalReset" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        
+        <div id="kontenModal" class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl transform scale-95 transition-transform duration-300">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
+                    <svg class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2 font-sans">Hapus Semua Data?</h3>
+                <p class="text-sm text-gray-500 mb-6 font-sans">
+                    Tindakan ini akan mengosongkan seluruh isi form laporan pekerjaan Anda dan tidak dapat dibatalkan.
+                </p>
+            </div>
+            
+            <div class="flex flex-col gap-2 sm:flex-row sm:justify-end">
+                <button onclick="eksekusiReset()" class="w-full sm:w-auto order-1 sm:order-2 px-4 py-3 sm:py-2 text-sm font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl transition-colors shadow-sm">
+                    Ya, Hapus Form
+                </button>
+                <button onclick="tutupModalReset()" class="w-full sm:w-auto order-2 sm:order-1 px-4 py-3 sm:py-2 text-sm font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors">
+                    Batal
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Javascript Logic -->
+    <script>
+        // Draw Technician Table Rows
+        const tbody = document.getElementById('techTableBody');
+        for (let i = 0; i < 6; i++) {
+            tbody.innerHTML += `
+                <tr class="border-b border-black last:border-b-0">
+                    <td class="border-r border-black p-0 h-6"><input type="text" id="techDate_${i}" class="w-full h-full text-center outline-none bg-transparent" /></td>
+                    <td class="border-r border-black p-0 h-6"><input type="text" id="techName_${i}" class="w-full h-full px-1 outline-none bg-transparent" /></td>
+                    <td class="border-r border-black p-0 h-6"><input type="text" id="techReg_${i}" class="w-full h-full text-center outline-none bg-transparent" /></td>
+                    <td class="border-r border-black p-0 h-6"><input type="text" id="techOver_${i}" class="w-full h-full text-center outline-none bg-transparent" /></td>
+                    <td class="p-0 h-6"><input type="text" id="techTravel_${i}" class="w-full h-full text-center outline-none bg-transparent" /></td>
+                </tr>
+            `;
+        }
+
+        // Signature Pads
+        let signaturePad1, signaturePad2;
+        window.onload = function () {
+            const canvas1 = document.getElementById('sigPad1');
+            const canvas2 = document.getElementById('sigPad2');
+
+            function resizeCanvas(canvas) {
+                const ratio = Math.max(window.devicePixelRatio || 1, 1);
+                canvas.width = canvas.offsetWidth * ratio;
+                canvas.height = canvas.offsetHeight * ratio;
+                canvas.getContext("2d").scale(ratio, ratio);
+            }
+
+            resizeCanvas(canvas1);
+            resizeCanvas(canvas2);
+
+            signaturePad1 = new SignaturePad(canvas1, { penColor: "black" });
+            signaturePad2 = new SignaturePad(canvas2, { penColor: "black" });
+
+            window.addEventListener("resize", () => {
+                resizeCanvas(canvas1);
+                resizeCanvas(canvas2);
+            });
+
+            // Load draft automatically on start if exists
+            loadDraft();
+        };
+
+        function clearSignature(id) {
+            if (id === 1) signaturePad1.clear();
+            if (id === 2) signaturePad2.clear();
+        }
+
+         // Reset Form
+        function resetForm() {
+            if(!confirm("Buat Form Baru? Ini akan MENGHAPUS semua data yang sedang diketik dan membuat Nomor WR baru.")) {
+                return;
+            }
+            localStorage.removeItem('fsrServiceReportDraft');
+            document.querySelectorAll('input[type="text"], input[type="date"], input[type="time"], textarea').forEach(el => el.value = '');
+            document.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked = false);
+            sigCustomer.clear();
+            sigTeknisi.clear();
+            setTodayDate();
+            generateAutoWR();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+                function bukaModalReset() {
+            const modal = document.getElementById('modalReset');
+            const konten = document.getElementById('kontenModal');
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Jeda mikro memberikan waktu bagi browser untuk merender transisi CSS
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                konten.classList.remove('scale-95');
+                konten.classList.add('scale-100');
+            }, 20);
+        }
+
+        function tutupModalReset() {
+            const modal = document.getElementById('modalReset');
+            const konten = document.getElementById('kontenModal');
+            
+            modal.classList.add('opacity-0');
+            konten.classList.remove('scale-100');
+            konten.classList.add('scale-95');
+            
+            // Menyembunyikan elemen kembali setelah animasi selesai (300ms)
+            setTimeout(() => {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function eksekusiReset() {
+            // Hapus draft di local storage Anda
+            localStorage.removeItem('fsrProgressDraft');
+            
+            // Bersihkan semua isian teks di dalam tabel
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            
+            // Gulirkan kembali halaman ke paling atas secara halus
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Tutup jendela konfirmasi
+            tutupModalReset();
+        }
+
+
+        const loadImage = (url) => new Promise((resolve, reject) => {
+            const img = new Image();
+            img.crossOrigin = 'Anonymous';
+            img.onload = () => resolve(img);
+            img.onerror = () => {
+                console.warn(`Could not load image: ${url}`);
+                resolve(null);
+            };
+            img.src = url;
+        });
+
+        // Gather Data
+        function getData() {
+            const formInputs = {};
+            [
+                'acceptanceCode', 'customOrderNo', 'remarks', 'reportNo',
+                'customerName', 'customerStreet', 'customerCity', 'customerPhone', 'customerFax', 'contactPerson',
+                'model', 'serialNo', 'serviceDetailsText',
+                'attLogSheet', 'attProgress', 'attCheck', 'attOther',
+                'customerSignatureName', 'asaSignatureName'
+            ].forEach(id => {
+                formInputs[id] = document.getElementById(id).value || '';
+            });
+
+            formInputs.workCompleted = document.getElementById('workCompleted').checked;
+            formInputs.workIncomplete = document.getElementById('workIncomplete').checked;
+
+            formInputs.attLogSheetBox = document.getElementById('attLogSheetBox').checked;
+            formInputs.attProgressBox = document.getElementById('attProgressBox').checked;
+            formInputs.attCheckBox = document.getElementById('attCheckBox').checked;
+            formInputs.attOtherBox = document.getElementById('attOtherBox').checked;
+
+            formInputs.techTable = [];
+            for (let i = 0; i < 6; i++) {
+                formInputs.techTable.push({
+                    date: document.getElementById(`techDate_${i}`).value || '',
+                    name: document.getElementById(`techName_${i}`).value || '',
+                    reg: document.getElementById(`techReg_${i}`).value || '',
+                    over: document.getElementById(`techOver_${i}`).value || '',
+                    travel: document.getElementById(`techTravel_${i}`).value || ''
+                });
+            }
+
+            return formInputs;
+        }
+
+        // Simpan Data Ke LocalStorage Tanpa Database
+        function saveDraft() {
+            const data = getData();
+            // Konversi tanda tangan ke text (image url base64) sehingga bisa disimpan
+            data.sig1 = signaturePad1.isEmpty() ? null : signaturePad1.toDataURL();
+            data.sig2 = signaturePad2.isEmpty() ? null : signaturePad2.toDataURL();
+
+            localStorage.setItem('fsrDraft', JSON.stringify(data));
+
+            // Efek visual tombol berhasil disimpan
+            const btn = document.getElementById('btnDraft');
+            const originalText = btn.innerText;
+            btn.innerText = "Draft Tersimpan!";
+            btn.classList.replace('bg-indigo-500', 'bg-green-500');
+            btn.classList.replace('hover:bg-indigo-600', 'hover:bg-green-600');
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.classList.replace('bg-green-500', 'bg-indigo-500');
+                btn.classList.replace('hover:bg-green-600', 'hover:bg-indigo-600');
+            }, 2000);
+        }
+
+        // Ekstrak Data Dari LocalStorage jika ada
+        function loadDraft() {
+            const saved = localStorage.getItem('fsrDraft');
+            if (!saved) return;
+            try {
+                const data = JSON.parse(saved);
+
+                // Kembalikan isi input text biasa
+                [
+                    'acceptanceCode', 'customOrderNo', 'remarks', 'reportNo',
+                    'customerName', 'customerStreet', 'customerCity', 'customerPhone', 'customerFax', 'contactPerson',
+                    'model', 'serialNo', 'serviceDetailsText',
+                    'attLogSheet', 'attProgress', 'attCheck', 'attOther',
+                    'customerSignatureName', 'asaSignatureName'
+                ].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && data[id] !== undefined) el.value = data[id];
+                });
+
+                // Checkbox status
+                if (document.getElementById('workCompleted')) document.getElementById('workCompleted').checked = !!data.workCompleted;
+                if (document.getElementById('workIncomplete')) document.getElementById('workIncomplete').checked = !!data.workIncomplete;
+
+                // Group Checkbox attachment
+                if (document.getElementById('attLogSheetBox')) document.getElementById('attLogSheetBox').checked = !!data.attLogSheetBox;
+                if (document.getElementById('attProgressBox')) document.getElementById('attProgressBox').checked = !!data.attProgressBox;
+                if (document.getElementById('attCheckBox')) document.getElementById('attCheckBox').checked = !!data.attCheckBox;
+                if (document.getElementById('attOtherBox')) document.getElementById('attOtherBox').checked = !!data.attOtherBox;
+
+                // Load isi table row
+                if (data.techTable && data.techTable.length) {
+                    for (let i = 0; i < 6; i++) {
+                        const td = data.techTable[i];
+                        if (td) {
+                            if (document.getElementById(`techDate_${i}`)) document.getElementById(`techDate_${i}`).value = td.date || '';
+                            if (document.getElementById(`techName_${i}`)) document.getElementById(`techName_${i}`).value = td.name || '';
+                            if (document.getElementById(`techReg_${i}`)) document.getElementById(`techReg_${i}`).value = td.reg || '';
+                            if (document.getElementById(`techOver_${i}`)) document.getElementById(`techOver_${i}`).value = td.over || '';
+                            if (document.getElementById(`techTravel_${i}`)) document.getElementById(`techTravel_${i}`).value = td.travel || '';
+                        }
+                    }
+                }
+
+                // Load signature path to canvas
+                // timeout sedikit agar layout selesai render terlebih dahulu
+                setTimeout(() => {
+                    if (data.sig1 && !signaturePad1.isEmpty() === false) {
+                        signaturePad1.fromDataURL(data.sig1);
+                    }
+                    if (data.sig2 && !signaturePad2.isEmpty() === false) {
+                        signaturePad2.fromDataURL(data.sig2);
+                    }
+                }, 100);
+
+            } catch (err) {
+                console.error('Failed restoring draft', err);
+            }
+        }
+
+        async function createPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('portrait', 'mm', 'a4');
+            const data = getData();
+
+            // Ambil signature saat generate PDF
+            data.sig1 = signaturePad1.isEmpty() ? null : signaturePad1.toDataURL();
+            data.sig2 = signaturePad2.isEmpty() ? null : signaturePad2.toDataURL();
+
+            // L O G O
+            // URL Sesuaikan dengan letak gambar logo ASA Anda.
+            const headerUrl = "public_html/report.arthasolusiaditama.com/src/assets/kop_surat_ASA.png";
+            const headerImg = await loadImage(headerUrl);
+            if (headerImg) {
+                // Skala logo yang pas, biasanya butuh di crop atau ditaruh di tengah atas
+                doc.addImage(headerImg, 'PNG', 20, 8, 170, 24);
+            } else {
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(20);
+                doc.text("PT. ARTHA SOLUSI ADITAMA", 105, 20, { align: "center" });
+                doc.setFontSize(10);
+                doc.setFont("helvetica", "normal");
+                doc.text("Providing Solution with Care", 105, 25, { align: "center" });
+            }
+
+            // Header Lines
+            doc.setLineWidth(0.8);
+            doc.line(10, 36, 200, 36);
+
+            // Title
+            doc.setFontSize(16);
+            doc.setFont("helvetica", "bold");
+            doc.text("FIELD SERVICE REPORT", 10, 43);
+
+            // Top Blocks (4 Rectangles)
+            doc.setLineWidth(0.3);
+            doc.setFontSize(8);
+            doc.setFont("helvetica", "normal");
+
+            // Row 1
+            doc.rect(10, 46, 90, 7); // Acceptance Order
+            doc.text(`Acceptance Order Code : ${data.acceptanceCode}`, 11, 50.5);
+            doc.rect(105, 46, 95, 7); // Customer Order
+            doc.text(`Customer Order No. (PO / SPK) : ${data.customOrderNo}`, 106, 50.5);
+
+            // Row 2
+            doc.rect(10, 53, 90, 7); // Remarks
+            doc.text(`Remarks : ${data.remarks}`, 11, 57.5);
+            doc.rect(105, 53, 95, 7); // Report No
+            doc.text(`Field Service Report No. : ${data.reportNo}`, 106, 57.5);
+
+            // CUSTOMER DATA BLOCK
+            doc.rect(10, 64, 150, 28);
+            doc.setFontSize(9);
+            doc.text("CUSTOMER DATA :", 11, 68);
+
+            doc.text("NAME", 11, 74);
+            doc.text(data.customerName, 40, 73.5);
+            doc.setLineWidth(0.1);
+            doc.line(30, 74, 155, 74);
+
+            doc.text("STREET", 11, 79);
+            doc.text(data.customerStreet, 40, 78.5);
+            doc.line(30, 79, 155, 79);
+
+            doc.text("CITY", 11, 84);
+            doc.text(data.customerCity, 22, 83.5);
+            doc.line(20, 84, 55, 84);
+
+            doc.text("PHONE", 57, 84);
+            doc.text(data.customerPhone, 72, 83.5);
+            doc.line(70, 84, 105, 84);
+
+            doc.text("FAX", 107, 84);
+            doc.text(data.customerFax, 116, 83.5);
+            doc.line(114, 84, 155, 84);
+
+            doc.text("CONTACT PERSON", 11, 89);
+            doc.text(data.contactPerson, 45, 88.5);
+            doc.line(40, 89, 155, 89);
+
+            // Thick separator
+            doc.setLineWidth(0.8);
+            doc.line(10, 95, 200, 95);
+
+            // SERVICE DETAILS
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(10);
+            doc.text("Service Details :", 10, 100);
+            doc.text("MODEL :", 10, 105);
+            doc.setFont("helvetica", "normal");
+            doc.text(data.model, 32, 104.5);
+            doc.setLineWidth(0.4);
+            doc.line(30, 105, 200, 105);
+
+            doc.setFont("helvetica", "bold");
+            doc.text("S/N :", 10, 111);
+            doc.setFont("helvetica", "normal");
+            doc.text(data.serialNo, 32, 110.5);
+            doc.line(30, 111, 200, 111);
+
+            // Lines for description
+            doc.setLineWidth(0.2);
+            let yLn = 117;
+            const lineSpacing = 5.2;
+
+            // split details text
+            const detailsText = doc.splitTextToSize(data.serviceDetailsText || "", 190);
+
+            for (let i = 0; i < 20; i++) {
+                if (detailsText[i]) {
+                    doc.text(detailsText[i], 10, yLn - 1.5);
+                }
+                doc.line(10, yLn, 200, yLn);
+                yLn += lineSpacing;
+            }
+
+            // CHECKBOXES (Work Completed)
+            let yCb = yLn + 4; // ~225
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(9);
+            doc.text("WORK COMPLETED", 10, yCb + 3);
+            doc.rect(46, yCb - 0.5, 4, 4);
+            if (data.workCompleted) doc.text("X", 46.5, yCb + 2.8);
+
+            doc.text("WORK INCOMPLETE", 60, yCb + 3);
+            doc.rect(97, yCb - 0.5, 4, 4);
+            if (data.workIncomplete) doc.text("X", 97.5, yCb + 2.8);
+
+            // ATTACHMENT
+            doc.text("ATTACHMENT :", 10, yCb + 11);
+            doc.setFontSize(8);
+            doc.setFont("helvetica", "normal");
+
+            const attData = [
+                { label: "LOG SHEET", box: data.attLogSheetBox, txt: data.attLogSheet },
+                { label: "PROGRESS REPORT", box: data.attProgressBox, txt: data.attProgress },
+                { label: "CHECK LIST", box: data.attCheckBox, txt: data.attCheck },
+                { label: "OTHER", box: data.attOtherBox, txt: data.attOther },
+            ];
+
+            let yAtt = yCb + 15;
+            attData.forEach(item => {
+                doc.rect(15, yAtt, 3.5, 3.5);
+                if (item.box) doc.text("x", 15.6, yAtt + 2.6);
+                doc.text(item.label, 20, yAtt + 3);
+
+                doc.setLineWidth(0.1);
+                doc.text(item.txt, 55, yAtt + 2.5);
+                doc.line(55, yAtt + 3, 90, yAtt + 3);
+
+                yAtt += 5;
+            });
+
+            // TABLE Technician
+            // Table X=105, total W=95
+            // cols width: 14 | 38 | 13 | 15 | 15
+            const tx = 105;
+            const tw = 95;
+            const cWidths = [14, 38, 13, 15, 15];
+            const thY = yCb - 1; // 224
+            const thH = 8;
+            const trH = 5.5;
+
+            doc.setLineWidth(0.3);
+            doc.rect(tx, thY, tw, thH + (6 * trH)); // outer border
+
+            // Draw headers
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(7);
+            doc.text("Date", tx + 3, thY + 5);
+            doc.text("Service Technician", tx + cWidths[0] + 5, thY + 5);
+            doc.text("Regular\ntime", tx + cWidths[0] + cWidths[1] + 1, thY + 3.5);
+            doc.text("Overtime", tx + cWidths[0] + cWidths[1] + cWidths[2] + 1.5, thY + 5);
+            doc.text("Travel\nTime", tx + cWidths[0] + cWidths[1] + cWidths[2] + cWidths[3] + 1, thY + 3.5);
+
+            // Vertical lines table
+            let vLineX = tx;
+            cWidths.forEach(w => {
+                vLineX += w;
+                doc.line(vLineX, thY, vLineX, thY + thH + (6 * trH));
+            });
+
+            // horizontal line for header
+            doc.line(tx, thY + thH, tx + tw, thY + thH);
+
+            // Draw body rows
+            for (let i = 0; i < 6; i++) {
+                const rY = thY + thH + (i * trH);
+                doc.line(tx, rY, tx + tw, rY);
+
+                const td = data.techTable[i];
+                if (td) {
+                    doc.text(td.date, tx + 1, rY + 4);
+                    doc.text(td.name, tx + cWidths[0] + 1, rY + 4);
+                    doc.text(td.reg, tx + cWidths[0] + cWidths[1] + 4, rY + 4);
+                    doc.text(td.over, tx + cWidths[0] + cWidths[1] + cWidths[2] + 4, rY + 4);
+                    doc.text(td.travel, tx + cWidths[0] + cWidths[1] + cWidths[2] + cWidths[3] + 4, rY + 4);
+                }
+            }
+
+            // FOOTER & SIGNATURES
+            const footY = 286;
+
+            doc.setFontSize(8);
+            doc.setLineWidth(0.4);
+
+            // Customer Sig
+            doc.line(20, footY, 70, footY);
+            doc.text("CUSTOMER SIGNATURE :", 20, footY + 4);
+            if (data.customerSignatureName) {
+                doc.text(data.customerSignatureName, 45, footY - 1, { align: "center" });
+            }
+
+            if (data.sig1) {
+                doc.addImage(data.sig1, "PNG", 25, footY - 21, 40, 20);
+            }
+
+            // PT ASA Sig
+            doc.line(130, footY, 190, footY);
+            doc.text("PT ARTHA SOLUSI ADITAMA SIGNATURE :", 130, footY + 4);
+            if (data.asaSignatureName) {
+                doc.text(data.asaSignatureName, 160, footY - 1, { align: "center" });
+            }
+
+            if (data.sig2) {
+                doc.addImage(data.sig2, "PNG", 140, footY - 21, 40, 20);
+            }
+
+            // Form Revision Number
+            doc.setFontSize(7);
+            doc.text("Form : FM-SVC-CH-ASA-02", 10, 294);
+            doc.text("Rev.0", 10, 296.5);
+
+            return doc;
+        }
+
+        async function previewPDF() {
+            try {
+                const doc = await createPDF();
+                const pdfBlob = doc.output('blob');
+                const url = URL.createObjectURL(pdfBlob);
+                window.open(url);
+            } catch (err) {
+                console.error("Preview failed:", err);
+                alert("Gagal melakukan preview. Cek console log.");
+            }
+        }
+
+        async function savePDF() {
+            try {
+                const doc = await createPDF();
+                doc.save(`FSR_${document.getElementById('reportNo').value || Date.now()}.pdf`);
+            } catch (err) {
+                console.error("Save failed:", err);
+                alert("Gagal menyimpan PDF. Cek console log.");
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Report - PT. ASA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.5/dist/signature_pad.umd.min.js"></script>
+    <style>
+        /* Mencegah scroll layar saat jari melakukan tanda tangan di HP/Tablet */
+        canvas { touch-action: none; } 
+    </style>
+</head>
+
+<body class="bg-gradient-to-b from-slate-50 to-slate-100 pb-24 md:pb-8 font-sans text-sm text-gray-800">
+
+    <div class="bg-[#1e3a8a] text-white px-4 py-5 md:py-6 shadow-lg">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <div>
+                <h1 class="text-lg md:text-xl font-bold tracking-wide">SERVICE REPORT FORM</h1>
+                <p class="text-blue-200 text-xs md:text-sm">PT. ARTHA SOLUSI ADITAMA</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+
+        <div class="flex flex-col md:flex-row justify-between items-end gap-4 bg-white p-4 rounded-xl shadow-sm border border-gray-200">
+            <h2 class="text-2xl font-bold text-gray-800 underline decoration-2 underline-offset-4">SERVICE REPORT</h2>
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-gray-700">No : WR - </span>
+                <div class="flex items-center">
+                    <input type="text" id="reportNo" placeholder="ASA-260001" class="border-b-2 border-gray-400 focus:border-blue-600 outline-none px-2 py-1 font-semibold text-gray-800 w-32 text-center uppercase" />
+                    <button onclick="generateAutoWR()" class="ml-2 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors shadow-sm" title="Generate Nomor Urut Baru">
+                        Auto Generate
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-0 bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="p-5 border-b md:border-b-0 md:border-r border-gray-200 space-y-3">
+                <div class="flex gap-4">
+                    <label class="w-32 font-semibold text-gray-600">Customer</label>
+                    <span class="font-bold">:</span>
+                    <input type="text" id="customer" class="flex-1 border-b border-gray-300 outline-none focus:border-blue-500 bg-transparent" />
+                </div>
+                <div class="flex gap-4 items-start">
+                    <label class="w-32 font-semibold text-gray-600 pt-1">Address</label>
+                    <span class="font-bold pt-1">:</span>
+                    <textarea id="address" rows="2" class="flex-1 border border-gray-300 rounded outline-none focus:border-blue-500 p-2 text-xs resize-none"></textarea>
+                </div>
+                <div class="flex gap-4">
+                    <label class="w-32 font-semibold text-gray-600">Attention / PIC</label>
+                    <span class="font-bold">:</span>
+                    <input type="text" id="pic" class="flex-1 border-b border-gray-300 outline-none focus:border-blue-500 bg-transparent" />
+                </div>
+                <div class="flex gap-4">
+                    <label class="w-32 font-semibold text-gray-600">Phone</label>
+                    <span class="font-bold">:</span>
+                    <input type="text" id="phone" class="flex-1 border-b border-gray-300 outline-none focus:border-blue-500 bg-transparent" />
+                </div>
+            </div>
+            <div class="p-5 space-y-3">
+                <div class="flex gap-4 items-center">
+                    <label class="w-32 font-semibold text-gray-600">Tanggal Mulai</label>
+                    <span class="font-bold">:</span>
+                    <input type="date" id="startDate" class="flex-1 border-b border-gray-300 outline-none focus:border-blue-500 bg-transparent" />
+                </div>
+                <div class="flex gap-4 items-center">
+                    <label class="w-32 font-semibold text-gray-600">Tanggal Selesai</label>
+                    <span class="font-bold">:</span>
+                    <input type="date" id="endDate" class="flex-1 border-b border-gray-300 outline-none focus:border-blue-500 bg-transparent" />
+                </div>
+                <div class="flex gap-4 items-center">
+                    <label class="w-32 font-semibold text-gray-600">Jam Tiba</label>
+                    <span class="font-bold">:</span>
+                    <input type="time" id="arrivalTime" class="flex-1 border-b border-gray-300 outline-none focus:border-blue-500 bg-transparent" />
+                </div>
+                <div class="flex gap-4 items-center">
+                    <label class="w-32 font-semibold text-gray-600">Jam Selesai</label>
+                    <span class="font-bold">:</span>
+                    <input type="time" id="finishTime" class="flex-1 border-b border-gray-300 outline-none focus:border-blue-500 bg-transparent" />
+                </div>
+                <div class="flex gap-4">
+                    <label class="w-32 font-semibold text-gray-600">Teknisi Leader</label>
+                    <span class="font-bold">:</span>
+                    <input type="text" id="technician" class="flex-1 border-b border-gray-300 outline-none focus:border-blue-500 bg-transparent" />
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-0 bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="p-4 border-b md:border-b-0 md:border-r border-gray-200 col-span-1">
+                <h3 class="font-bold text-gray-700 mb-3">Activity Check List :</h3>
+                <div class="space-y-3 pl-2">
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" id="chkInstall" class="w-5 h-5 border-gray-400 rounded text-blue-600 focus:ring-blue-500">
+                        <span>Installation</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" id="chkClean" class="w-5 h-5 border-gray-400 rounded text-blue-600 focus:ring-blue-500">
+                        <span>Cleaning / Maintenance Service</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" id="chkRepair" class="w-5 h-5 border-gray-400 rounded text-blue-600 focus:ring-blue-500">
+                        <span>Repair / Troubleshooting</span>
+                    </label>
+                </div>
+            </div>
+            <div class="p-4 col-span-2 flex flex-col">
+                <h3 class="font-bold text-gray-700 mb-2">Unit Description :</h3>
+                <textarea id="unitDesc" class="flex-1 w-full border border-gray-300 rounded p-2 outline-none focus:border-blue-500 text-sm resize-none" rows="3"></textarea>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 space-y-4">
+            <div>
+                <h3 class="font-bold text-gray-700 mb-2">Problem / Issue :</h3>
+                <textarea id="problem" class="w-full border border-gray-300 rounded p-3 outline-none focus:border-blue-500 text-sm resize-none" rows="4"></textarea>
+            </div>
+            <hr>
+            <div>
+                <h3 class="font-bold text-gray-700 mb-2">Action :</h3>
+                <textarea id="action" class="w-full border border-gray-300 rounded p-3 outline-none focus:border-blue-500 text-sm resize-none" rows="4"></textarea>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200 p-4">
+                <h3 class="font-bold text-gray-700 mb-2">Sparepart / Material used :</h3>
+                <div class="overflow-x-auto border border-gray-300 rounded">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-gray-100 border-b border-gray-300 text-gray-700 text-xs uppercase text-center">
+                            <tr>
+                                <th class="px-2 py-2 border-r border-gray-300 w-10">NO.</th>
+                                <th class="px-2 py-2 border-r border-gray-300">Item</th>
+                                <th class="px-2 py-2 border-r border-gray-300 w-20">Qty</th>
+                                <th class="px-2 py-2">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sparepartsBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 flex flex-col">
+                <h3 class="font-bold text-gray-700 mb-2">NOTES :</h3>
+                <textarea id="notes" class="flex-1 w-full border border-gray-300 rounded p-2 outline-none focus:border-blue-500 text-sm resize-none" rows="5"></textarea>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+            <div class="mb-6 flex items-center gap-2">
+                <span class="font-medium text-gray-700">Batam,</span>
+                <input type="text" id="locationDate" placeholder="12 Agustus 2026" class="border-b border-gray-400 outline-none px-2 focus:border-blue-500 w-48 text-gray-800 font-semibold" />
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-24">
+                <div>
+                    <div class="border-2 border-dashed border-gray-300 rounded-xl bg-slate-50 overflow-hidden relative" style="height: 180px;">
+                        <canvas id="sigPadCustomer" class="absolute inset-0 w-full h-full"></canvas>
+                    </div>
+                    <button type="button" class="mt-2 mb-4 text-xs w-full py-1.5 bg-red-50 text-red-600 rounded-lg border border-red-200 hover:bg-red-100" onclick="sigCustomer.clear()">Hapus Tanda Tangan</button>
+                    <div class="border-t-2 border-gray-800 text-center pt-2 font-bold text-gray-700 uppercase">Customer</div>
+                </div>
+                <div>
+                    <div class="border-2 border-dashed border-gray-300 rounded-xl bg-slate-50 overflow-hidden relative" style="height: 180px;">
+                        <canvas id="sigPadTeknisi" class="absolute inset-0 w-full h-full"></canvas>
+                    </div>
+                    <button type="button" class="mt-2 mb-4 text-xs w-full py-1.5 bg-red-50 text-red-600 rounded-lg border border-red-200 hover:bg-red-100" onclick="sigTeknisi.clear()">Hapus Tanda Tangan</button>
+                    <div class="border-t-2 border-gray-800 text-center pt-2 font-bold text-gray-700 uppercase">Teknisi - PT Artha Solusi Aditama</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-3 shadow-[0_-4px_12px_rgba(0,0,0,0.1)] z-20 md:static md:shadow-none md:border-0 md:bg-transparent">
+        <div class="max-w-5xl mx-auto flex flex-wrap md:flex-nowrap gap-2 md:justify-end">
+            <button onclick="bukaModalReset()" class="w-full md:w-auto md:mr-auto bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-xl shadow-sm text-sm transition-colors">
+                + Form Baru (Reset)
+            </button>
+            <button onclick="previewPDF()" class="flex-1 md:flex-none bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-xl shadow-sm text-sm">Preview PDF</button>
+            <button id="btnDraft" onclick="saveDraft()" class="flex-1 md:flex-none bg-indigo-500 hover:bg-indigo-600 text-white font-semibold py-3 px-6 rounded-xl shadow-sm text-sm">Save Draft</button>
+            <button onclick="savePDF()" class="flex-1 md:flex-none bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 px-6 rounded-xl shadow-sm text-sm">Download PDF</button>
+        </div>
+    </div>
+
+<div id="modalReset" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+    
+    <div id="kontenModal" class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl transform scale-95 transition-transform duration-300">
+        <div class="text-center">
+            <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
+                <svg class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2 font-sans">Hapus Semua Data?</h3>
+            <p class="text-sm text-gray-500 mb-6 font-sans">
+                Tindakan ini akan mengosongkan seluruh isi form laporan pekerjaan Anda dan tidak dapat dibatalkan.
+            </p>
+        </div>
+        
+        <div class="flex flex-col gap-2 sm:flex-row sm:justify-end">
+            <button onclick="eksekusiReset()" class="w-full sm:w-auto order-1 sm:order-2 px-4 py-3 sm:py-2 text-sm font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl transition-colors shadow-sm">
+                Ya, Hapus Form
+            </button>
+            <button onclick="tutupModalReset()" class="w-full sm:w-auto order-2 sm:order-1 px-4 py-3 sm:py-2 text-sm font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors">
+                Batal
+            </button>
+        </div>
+    </div>
+</div>
+
+    <script>
+        // Init Spareparts Table
+        const spBody = document.getElementById('sparepartsBody');
+        for (let i = 0; i < 5; i++) {
+            spBody.innerHTML += `
+                <tr class="border-b border-gray-200 hover:bg-gray-50">
+                    <td class="px-2 py-1 border-r border-gray-300 text-center text-gray-500">${i + 1}</td>
+                    <td class="px-0 py-0 border-r border-gray-300"><input type="text" id="sp_item_${i}" class="w-full h-full p-2 outline-none bg-transparent"></td>
+                    <td class="px-0 py-0 border-r border-gray-300"><input type="text" id="sp_qty_${i}" class="w-full h-full p-2 text-center outline-none bg-transparent"></td>
+                    <td class="px-0 py-0"><input type="text" id="sp_desc_${i}" class="w-full h-full p-2 outline-none bg-transparent"></td>
+                </tr>
+            `;
+        }
+
+        // Init Signature Pads
+        let sigCustomer, sigTeknisi;
+        window.onload = function () {
+            const c1 = document.getElementById('sigPadCustomer');
+            const c2 = document.getElementById('sigPadTeknisi');
+            
+            function resizeCanvas(canvas) {
+                const ratio = Math.max(window.devicePixelRatio || 1, 1);
+                canvas.width = canvas.offsetWidth * ratio;
+                canvas.height = canvas.offsetHeight * ratio;
+                canvas.getContext("2d").scale(ratio, ratio);
+            }
+            resizeCanvas(c1); resizeCanvas(c2);
+            
+            sigCustomer = new SignaturePad(c1, { backgroundColor: "rgb(255, 255, 255)" });
+            sigTeknisi = new SignaturePad(c2, { backgroundColor: "rgb(255, 255, 255)" });
+            
+            window.addEventListener("resize", () => { resizeCanvas(c1); resizeCanvas(c2); });
+            
+            loadDraft();
+
+            if (!document.getElementById('locationDate').value) {
+                setTodayDate();
+            }
+        };
+
+        // Format Tanggal Hari Ini (Indonesian)
+        function setTodayDate() {
+            const date = new Date();
+            const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            document.getElementById('locationDate').value = `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+        }
+
+        // Auto Generate WR Number
+        function generateAutoWR() {
+            const date = new Date();
+            const yearStr = date.getFullYear().toString().slice(-2); 
+            
+            let lastSeqStr = localStorage.getItem('asa_wr_sequence_number');
+            let nextSeq = lastSeqStr ? parseInt(lastSeqStr) + 1 : 1;
+
+            const seqPadded = nextSeq.toString().padStart(4, '0');
+            const newWR = `ASA-${yearStr}${seqPadded}`;
+
+            document.getElementById('reportNo').value = newWR;
+            localStorage.setItem('asa_wr_sequence_number', nextSeq.toString());
+            saveDraft();
+        }
+
+        // Reset Form
+        function resetForm() {
+            if(!confirm("Buat Form Baru? Ini akan MENGHAPUS semua data yang sedang diketik dan membuat Nomor WR baru.")) {
+                return;
+            }
+            localStorage.removeItem('fsrServiceReportDraft');
+            document.querySelectorAll('input[type="text"], input[type="date"], input[type="time"], textarea').forEach(el => el.value = '');
+            document.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked = false);
+            sigCustomer.clear();
+            sigTeknisi.clear();
+            setTodayDate();
+            generateAutoWR();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+                function bukaModalReset() {
+            const modal = document.getElementById('modalReset');
+            const konten = document.getElementById('kontenModal');
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Jeda mikro memberikan waktu bagi browser untuk merender transisi CSS
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                konten.classList.remove('scale-95');
+                konten.classList.add('scale-100');
+            }, 20);
+        }
+
+        function tutupModalReset() {
+            const modal = document.getElementById('modalReset');
+            const konten = document.getElementById('kontenModal');
+            
+            modal.classList.add('opacity-0');
+            konten.classList.remove('scale-100');
+            konten.classList.add('scale-95');
+            
+            // Menyembunyikan elemen kembali setelah animasi selesai (300ms)
+            setTimeout(() => {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function eksekusiReset() {
+            // Hapus draft di local storage Anda
+            localStorage.removeItem('fsrProgressDraft');
+            
+            // Bersihkan semua isian teks di dalam tabel
+            document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+            
+            // Gulirkan kembali halaman ke paling atas secara halus
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Tutup jendela konfirmasi
+            tutupModalReset();
+        }
+
+
+        // Data Management (DI-UPDATE: Sekarang langsung mengambil data gambar tanda tangan secara live)
+        function getData() {
+            let spareparts = [];
+            for(let i=0; i<5; i++){
+                spareparts.push({
+                    item: document.getElementById(`sp_item_${i}`).value || "",
+                    qty: document.getElementById(`sp_qty_${i}`).value || "",
+                    desc: document.getElementById(`sp_desc_${i}`).value || ""
+                });
+            }
+
+            return {
+                reportNo: document.getElementById('reportNo').value || "",
+                customer: document.getElementById('customer').value || "",
+                address: document.getElementById('address').value || "",
+                pic: document.getElementById('pic').value || "",
+                phone: document.getElementById('phone').value || "",
+                startDate: document.getElementById('startDate').value || "",
+                endDate: document.getElementById('endDate').value || "",
+                arrivalTime: document.getElementById('arrivalTime').value || "",
+                finishTime: document.getElementById('finishTime').value || "",
+                technician: document.getElementById('technician').value || "",
+                chkInstall: document.getElementById('chkInstall').checked,
+                chkClean: document.getElementById('chkClean').checked,
+                chkRepair: document.getElementById('chkRepair').checked,
+                unitDesc: document.getElementById('unitDesc').value || "",
+                problem: document.getElementById('problem').value || "",
+                action: document.getElementById('action').value || "",
+                notes: document.getElementById('notes').value || "",
+                locationDate: document.getElementById('locationDate').value || "",
+                spareparts: spareparts,
+                // PERBAIKAN UTAMA: Ambil data Base64 gambar langsung dari objek canvas saat fungsi dipanggil
+                sigC: (sigCustomer && !sigCustomer.isEmpty()) ? sigCustomer.toDataURL() : null,
+                sigT: (sigTeknisi && !sigTeknisi.isEmpty()) ? sigTeknisi.toDataURL() : null
+            };
+        }
+
+        function saveDraft() {
+            const data = getData();
+            localStorage.setItem('fsrServiceReportDraft', JSON.stringify(data));
+            
+            const btn = document.getElementById('btnDraft');
+            const originText = btn.innerText;
+            btn.innerText = "Tersimpan!";
+            btn.classList.replace('bg-indigo-500', 'bg-green-500');
+            setTimeout(() => {
+                btn.innerText = originText;
+                btn.classList.replace('bg-green-500', 'bg-indigo-500');
+            }, 2000);
+        }
+
+        function loadDraft() {
+            const saved = localStorage.getItem('fsrServiceReportDraft');
+            if (!saved) return;
+            try {
+                const d = JSON.parse(saved);
+                
+                ['reportNo', 'customer', 'address', 'pic', 'phone', 'startDate', 'endDate', 
+                 'arrivalTime', 'finishTime', 'technician', 'unitDesc', 'problem', 'action', 
+                 'notes', 'locationDate'].forEach(id => {
+                    if(document.getElementById(id) && d[id]) document.getElementById(id).value = d[id];
+                });
+
+                if(d.chkInstall) document.getElementById('chkInstall').checked = true;
+                if(d.chkClean) document.getElementById('chkClean').checked = true;
+                if(d.chkRepair) document.getElementById('chkRepair').checked = true;
+
+                if(d.spareparts) {
+                    d.spareparts.forEach((sp, i) => {
+                        document.getElementById(`sp_item_${i}`).value = sp.item;
+                        document.getElementById(`sp_qty_${i}`).value = sp.qty;
+                        document.getElementById(`sp_desc_${i}`).value = sp.desc;
+                    });
+                }
+
+                setTimeout(() => {
+                    if (d.sigC) sigCustomer.fromDataURL(d.sigC);
+                    if (d.sigT) sigTeknisi.fromDataURL(d.sigT);
+                }, 100);
+            } catch (e) { console.error("Error loading draft", e); }
+        }
+
+        // PDF Generation
+        function createPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('p', 'mm', 'a4'); 
+            const data = getData(); // Data di sini sekarang SUDAH BERISI sigC dan sigT aktif
+            
+            // --- TITLE ---
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(16);
+            doc.text("SERVICE REPORT", 105, 20, { align: "center" });
+            doc.setLineWidth(0.5);
+            doc.line(75, 21, 135, 21); 
+
+            doc.setFontSize(10);
+            doc.text("No :", 145, 28);
+            doc.text(`WR - ${data.reportNo}`, 155, 28);
+            doc.line(153, 29, 190, 29);
+
+            const startX = 10;
+            const totalW = 190;
+            let currentY = 32;
+
+            // --- BOX 1: Customer & Time ---
+            doc.setLineWidth(0.6);
+            doc.rect(startX, currentY, totalW, 25); 
+            doc.setLineWidth(0.3);
+            doc.line(105, currentY, 105, currentY + 25); 
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(8);
+            
+            let lY = currentY + 4;
+            doc.text("Customer", startX + 2, lY); doc.text(":", startX + 22, lY); doc.text(data.customer, startX + 25, lY);
+            lY += 5;
+            doc.text("Address", startX + 2, lY); doc.text(":", startX + 22, lY); 
+            let addrLines = doc.splitTextToSize(data.address, 75);
+            doc.text(addrLines, startX + 25, lY);
+            lY += 10; 
+            doc.text("Attention / PIC", startX + 2, lY); doc.text(":", startX + 22, lY); doc.text(data.pic, startX + 25, lY);
+            lY += 4.5;
+            doc.text("Phone", startX + 2, lY); doc.text(":", startX + 22, lY); doc.text(data.phone, startX + 25, lY);
+
+            let rY = currentY + 4;
+            doc.text("Tanggal mulai", 107, rY); doc.text(":", 135, rY); doc.text(data.startDate, 138, rY); rY += 5;
+            doc.text("Tanggal Selesai", 107, rY); doc.text(":", 135, rY); doc.text(data.endDate, 138, rY); rY += 5;
+            doc.text("Jam Tiba", 107, rY); doc.text(":", 135, rY); doc.text(data.arrivalTime, 138, rY); rY += 5;
+            doc.text("Jam selesai", 107, rY); doc.text(":", 135, rY); doc.text(data.finishTime, 138, rY); rY += 5;
+            doc.text("Teknisi Leader", 107, rY); doc.text(":", 135, rY); doc.text(data.technician, 138, rY);
+
+            currentY += 27;
+
+            // --- BOX 2: Activity & Unit ---
+            doc.setLineWidth(0.6);
+            doc.rect(startX, currentY, totalW, 30);
+            doc.setLineWidth(0.3);
+            doc.line(70, currentY, 70, currentY + 30);
+
+            doc.setFont("helvetica", "bold");
+            doc.text("Activity Check List :", startX + 2, currentY + 4);
+            doc.setFont("helvetica", "normal");
+            
+            let chkY = currentY + 9;
+            doc.rect(startX + 5, chkY, 4, 4); 
+            if(data.chkInstall) doc.text("X", startX + 6, chkY + 3.2);
+            doc.text("Installation", startX + 12, chkY + 3);
+
+            chkY += 7;
+            doc.rect(startX + 5, chkY, 4, 4); 
+            if(data.chkClean) doc.text("X", startX + 6, chkY + 3.2);
+            doc.text("Cleaning / Maintenance Service", startX + 12, chkY + 3);
+
+            chkY += 7;
+            doc.rect(startX + 5, chkY, 4, 4); 
+            if(data.chkRepair) doc.text("X", startX + 6, chkY + 3.2);
+            doc.text("Repair / troubleshooting", startX + 12, chkY + 3);
+
+            doc.setFont("helvetica", "bold");
+            doc.text("Unit Description :", 72, currentY + 4);
+            doc.setFont("helvetica", "normal");
+            let unitLines = doc.splitTextToSize(data.unitDesc, 125);
+            doc.text(unitLines, 72, currentY + 9);
+
+            currentY += 32;
+
+            // --- BOX 3: Problem / Issue ---
+            doc.setLineWidth(0.6);
+            doc.rect(startX, currentY, totalW, 40);
+            doc.setFont("helvetica", "bold");
+            doc.text("Problem / Issue :", startX + 2, currentY + 4);
+            doc.setFont("helvetica", "normal");
+            let probLines = doc.splitTextToSize(data.problem, 185);
+            doc.text(probLines, startX + 2, currentY + 9);
+
+            currentY += 42;
+
+            // --- BOX 4: Action ---
+            doc.setLineWidth(0.6);
+            doc.rect(startX, currentY, totalW, 40);
+            doc.setFont("helvetica", "bold");
+            doc.text("Action :", startX + 2, currentY + 4);
+            doc.setFont("helvetica", "normal");
+            let actLines = doc.splitTextToSize(data.action, 185);
+            doc.text(actLines, startX + 2, currentY + 9);
+
+            currentY += 48; // Jarak aman agar teks tabel tidak tertimpa
+
+            // --- BOX 5: Spareparts & Notes ---
+            doc.setFont("helvetica", "bold");
+            doc.text("Sparepart / Material used :", startX, currentY - 2); 
+            
+            doc.setLineWidth(0.6);
+            doc.rect(startX, currentY, 130, 42); 
+            doc.setLineWidth(0.3);
+            doc.line(startX, currentY + 6, startX + 130, currentY + 6); 
+            
+            const cNO = startX + 10;
+            const cItem = cNO + 65;
+            const cQty = cItem + 15;
+            doc.line(cNO, currentY, cNO, currentY + 42);
+            doc.line(cItem, currentY, cItem, currentY + 42);
+            doc.line(cQty, currentY, cQty, currentY + 42);
+
+            doc.text("NO.", startX + 5, currentY + 4, {align: "center"});
+            doc.text("Item", cNO + 32.5, currentY + 4, {align: "center"});
+            doc.text("Qty", cItem + 7.5, currentY + 4, {align: "center"});
+            doc.text("Description", cQty + 20, currentY + 4, {align: "center"});
+
+            doc.setFont("helvetica", "normal");
+            let rowY = currentY + 6;
+            const rowHeight = 36 / 5; 
+            
+            for(let i=0; i<5; i++){
+                if(i < 4) doc.line(startX, rowY + rowHeight, startX + 130, rowY + rowHeight);
+                
+                doc.text((i+1).toString(), startX + 5, rowY + 4.5, {align: "center"});
+                doc.text(data.spareparts[i].item, cNO + 2, rowY + 4.5);
+                doc.text(data.spareparts[i].qty, cItem + 7.5, rowY + 4.5, {align: "center"});
+                doc.text(data.spareparts[i].desc, cQty + 2, rowY + 4.5);
+                
+                rowY += rowHeight;
+            }
+
+            // Notes Box
+            doc.setLineWidth(0.6);
+            doc.rect(145, currentY, 55, 42);
+            doc.setFont("helvetica", "bold");
+            doc.text("NOTES :", 147, currentY + 4);
+            doc.setFont("helvetica", "normal");
+            let noteLines = doc.splitTextToSize(data.notes, 51);
+            doc.text(noteLines, 147, currentY + 9);
+
+            currentY += 55;
+
+            // --- SIGNATURES ---
+            doc.setFontSize(9);
+            doc.text(`Batam, ${data.locationDate}`, startX, currentY);
+            doc.line(startX + 12, currentY + 1, startX + 60, currentY + 1);
+
+            currentY += 25; 
+            
+            // Menggambar gambar Tanda Tangan ke PDF (Sekarang sudah berfungsi!)
+            if (data.sigC) doc.addImage(data.sigC, "PNG", 15, currentY - 20, 45, 20);
+            if (data.sigT) doc.addImage(data.sigT, "PNG", 130, currentY - 20, 45, 20);
+
+            doc.line(startX, currentY, 70, currentY);
+            doc.text("Customer", startX, currentY + 4);
+
+            doc.line(120, currentY, 190, currentY);
+            doc.text("Teknisi - PT Artha Solusi Aditama", 120, currentY + 4);
+
+            return doc;
+        }
+
+        async function previewPDF() {
+            try {
+                const doc = createPDF();
+                const url = URL.createObjectURL(doc.output('blob'));
+                window.open(url);
+            } catch (err) { alert("Gagal melakukan preview."); console.error(err); }
+        }
+
+        async function savePDF() {
+            try {
+                const doc = createPDF();
+                const reportNo = document.getElementById('reportNo').value || Date.now();
+                doc.save(`Service_Report_${reportNo}.pdf`);
+            } catch (err) { alert("Gagal menyimpan PDF."); console.error(err); }
+        }
+    </script>
+</body>
+</html>
