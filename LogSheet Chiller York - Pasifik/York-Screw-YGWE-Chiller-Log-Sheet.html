@@ -99,19 +99,18 @@
                     </div>
             </div>
         </div>
-
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
             <h2 class="font-bold text-gray-800 mb-4 border-b pb-2">Signatures</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2 text-center">CUSTOMER SIGNATURE</label>
+                    <input type="text" id="customerSignName" value="CUSTOMER SIGNATURE" class="block w-full text-sm font-medium text-gray-700 mb-2 text-center border-b border-dashed border-transparent hover:border-gray-300 focus:border-blue-500 focus:outline-none bg-transparent transition-colors" placeholder="Ketik Nama Customer..." />
                     <div class="border-2 border-dashed border-gray-300 rounded-xl bg-white overflow-hidden relative" style="height: 160px;">
                         <canvas id="sigPad1" class="absolute inset-0 w-full h-full"></canvas>
                     </div>
                     <button type="button" class="mt-2 text-xs w-full py-2 bg-red-50 text-red-600 rounded-lg border border-red-200 hover:bg-red-100" onclick="clearSignature(1)">Hapus Tanda Tangan</button>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2 text-center">PT. ARTHA SOLUSI ADITAMA SIGNATURE</label>
+                    <input type="text" id="asaSignName" value="PT. ARTHA SOLUSI ADITAMA SIGNATURE" class="block w-full text-sm font-medium text-gray-700 mb-2 text-center border-b border-dashed border-transparent hover:border-gray-300 focus:border-blue-500 focus:outline-none bg-transparent transition-colors" placeholder="Ketik Nama Teknisi..." />
                     <div class="border-2 border-dashed border-gray-300 rounded-xl bg-white overflow-hidden relative" style="height: 160px;">
                         <canvas id="sigPad2" class="absolute inset-0 w-full h-full"></canvas>
                     </div>
@@ -338,9 +337,9 @@
         function getData() {
             const data = { gen: {}, m: [], cl: [], cd: [], chkL: [], chkR: [], chkLText: [], chkRText: [] };
             
-            ['customerName', 'fso', 'technician', 'chillerNo', 'unitModel', 'sn', 'timeDate'].forEach(id => {
-                data.gen[id] = document.getElementById(id).value || "";
-            });
+        ['customerName', 'fso', 'technician', 'chillerNo', 'unitModel', 'sn', 'timeDate', 'customerSignName', 'asaSignName'].forEach(id => {
+            data.gen[id] = document.getElementById(id).value || "";
+        });
             const svcOpt = document.querySelector('input[name="svcType"]:checked');
             data.gen.svcType = svcOpt ? svcOpt.value : "";
 
@@ -633,22 +632,26 @@
             // --- SIGNATURES ---
             currentY += 22; 
             doc.setFontSize(8);
-            
+
             // Kolom Kiri
             doc.line(15, currentY, 65, currentY);
-            doc.text("Customer Signature:", 15, currentY + 4);
+            // PERBAIKAN: Ambil nilai persis seperti inputan. Jika dikosongkan, tetap biarkan kosong.
+            // Teks default hanya dipakai jika nilainya 'undefined' (misal belum ada di draft lama)
+            let custSignText = data.gen.customerSignName !== undefined ? data.gen.customerSignName : "CUSTOMER SIGNATURE";
+            doc.text(custSignText, 40, currentY + 4, { align: "center" });
             if (data.sig1) doc.addImage(data.sig1, "PNG", 18, currentY - 18, 40, 18);
-            
+
             // Kolom Kanan
             doc.line(135, currentY, 195, currentY);
-            doc.text("PT.ARTHA SOLUSI ADITAMA SIGNATURE:", 135, currentY + 4);
+            // PERBAIKAN: Ambil nilai persis seperti inputan.
+            let asaSignText = data.gen.asaSignName !== undefined ? data.gen.asaSignName : "PT. ARTHA SOLUSI ADITAMA SIGNATURE";
+            doc.text(asaSignText, 165, currentY + 4, { align: "center" });
             if (data.sig2) doc.addImage(data.sig2, "PNG", 145, currentY - 18, 40, 18);
 
             // Footer
             currentY += 12;
             doc.setFontSize(7);
             doc.text("Form : FM-SVC-CH-ASA-01", 11, currentY);
-            doc.text("Rev.0", 11, currentY + 3.5);
 
             return doc;
         }
